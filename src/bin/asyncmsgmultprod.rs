@@ -35,6 +35,8 @@ fn main() {
          * Note that it's position in this code doesn't matter!
          * it could also be at the bottom. It creates a Future
          * on the runtime table that is polled asynchronously
+         * the key is the order that the Futures are awaited
+         * not in which they are created.
          */
         let rx_fut = async {
             while let Some(value) = rx.recv().await {
