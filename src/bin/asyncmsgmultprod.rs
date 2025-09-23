@@ -63,7 +63,12 @@ fn main() {
                 tx.send(val).unwrap();
                 trpl::sleep(Duration::from_millis(1500)).await;
             }
-        };
+        }; 
+        /* Note that the completion of the tx_fut async
+         * is implicit. There is nothing left to do
+         * so it completes. even though Futures are lazy
+         * there are no more await points inside.
+         */
 
         trpl::join3(tx1_fut, tx_fut, rx_fut).await;
 
